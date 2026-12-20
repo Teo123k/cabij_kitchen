@@ -1,5 +1,7 @@
 # CABIJ Kitchen V1
 
+See [project instructions](AGENTS.md), [V1 scope](docs/PRODUCT_VISION_CONTRACT.md) and [current status](PROJECT_STATUS.md).
+
 Chef-first operating system for approved recipe versions, scaling, prep execution, reviewed cost evidence, and client-ready exports.
 
 ## Start here
@@ -12,7 +14,7 @@ The existing React app is the interface foundation. The new V1 contract is addit
 
 For a disposable staging project only, copy `.env.example` to `.env.local`, supply its URL and publishable/anon key, and set `VITE_ENABLE_RECIPE_V1=true`. Provision kitchen membership and canonical ingredients through an authorised administrator. The recipe version panel appears under Approvals. Existing app flows still use the legacy recipe source and are not yet connected to approved V1 versions.
 
-The original app repository tracked an `.env` file and this checkout inherited it in Git history. The working copy was removed here; do not publish this repository or its inherited history until that history and its configuration have been reviewed.
+Keep local environment files outside Git. Review inherited history before importing older branches.
 
 ## Client project workspace
 
@@ -20,7 +22,7 @@ The next milestone is available for local review: [workflow and verification gui
 
 Run `npm run dev` and open `/?workspace=projects&sample=true` for the synthetic rehearsal. The connected route is `/?workspace=projects`; it requires staging configuration, kitchen membership, the recipe foundation and the operations migration. `npm test` runs the local contract, operations and legacy checks.
 
-The local app is now connected to the active `cabij_os` Supabase project. Open `/` to create your account, confirm your invited email and sign in. See the workflow guide for owner provisioning and the remaining acceptance checks. Configuration stays in ignored `.env.local`.
+Test connected workflows against an explicitly selected staging environment. Keep configuration in ignored `.env.local`.
 
 Existing n8n recipe intake is available in **Recipes → Existing n8n recipes**. See the [WF1 connection and remaining Google Drive credential blocker](docs/OPERATIONS_MILESTONE.md#existing-wf1-recipe-connection).
 

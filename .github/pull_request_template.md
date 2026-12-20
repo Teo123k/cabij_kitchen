@@ -12,4 +12,4 @@ List affected contracts, integration paths or configuration. Describe the revert
 
 ## Review
 
-Identify the independent reviewer. Production promotion requires a recorded staging acceptance decision.
+Identify the independent reviewer when one is available. If the owner self-reviews because no second maintainer is available, record that reason and the checks reviewed; do not describe it as independent review. Production promotion requires a recorded staging acceptance decision.

@@ -17,6 +17,7 @@ jobs:
       - run: npm run test:unit
       - run: npm run build
       - run: npm run build-storybook
+      - run: exit 1 # CABIJ-002 temporary protection probe
 
   integration:
     runs-on: ubuntu-latest

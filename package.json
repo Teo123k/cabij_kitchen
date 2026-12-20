@@ -14,7 +14,12 @@
         "test:parity": "node --test src/operations/__tests__/python*Parity.test.js",
         "test:parity:scheduling": "node --test src/operations/__tests__/pythonSchedulingParity.test.js",
         "test:legacy": "node src/core/__tests__/validation.test.js",
-        "test": "npm run test:contract && npm run test:operations && npm run test:legacy"
+        "test": "npm run test:contract && npm run test:operations && npm run test:legacy",
+        "test:unit": "npm run test:contract && npm run test:legacy",
+        "test:integration": "npm run test:operations && npm run test:python",
+        "test:acceptance": "node --test tests/acceptance/kitchen-workflows.spec.js",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build --output-dir output/storybook"
     },
     "dependencies": {
         "@supabase/supabase-js": "^2.45.1",
@@ -39,6 +44,9 @@
         "globals": "^15.9.0",
         "postcss": "^8.4.45",
         "tailwindcss": "^3.4.10",
-        "vite": "^5.4.2"
+        "vite": "^5.4.2",
+        "playwright": "1.65.1",
+        "storybook": "10.6.11",
+        "@storybook/react-vite": "10.6.11"
     }
 }

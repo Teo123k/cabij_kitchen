@@ -1,10 +1,11 @@
-# Completed task
+# Active task
 
-**CABIJ-001 — Establish a reviewable baseline and repository authority**
+**CABIJ-002 — Independent checks and PR rules**
 
 - Owner: CABIJ maintainer. Implementation: Codex.
-- Status: Complete (2026-12-20).
-- Scope: preserve the working tree, establish the authority files, verify the local baseline, and prepare narrowly scoped changes for review.
-- Exit criteria: canonical remote and baseline agreed, inherited credentials reviewed, authority links valid, separate local checks demonstrated, and the proposed change ready for independent review.
-- Outcome: The governance baseline merged to GitHub `main` in PR #1 (merge commit `de840f9`). PR checks passed; the repository owner reviewed and squash-merged the PR. No independent reviewer was available because the maintainer has one GitHub account.
-- Follow-up: Verify Hermes can read the canonical status file, establish hosted branch protections, and have the maintainer select the next backlog task.
+- Status: Ready for owner review (2026-12-20).
+- Scope: reproduce the unit, integration, browser, lint and build checks from a clean checkout, then require the passing CI checks on `main`.
+- Exit criteria: clean-checkout commands pass; failing required checks block merge; rules are documented; reviewer constraints are recorded accurately.
+- Verification: On clean GitHub `main` at `ab34ff8`, `npm ci`, `npm run lint`, `npm run test:unit`, `npm run test:integration`, `npm run build`, `npm run build-storybook` and `npm run test:acceptance` passed. Lint reports 37 warnings and no errors. Playwright passed after installing Chromium.
+- Branch rule: GitHub `main` requires `unit`, `integration` and `browser` on the latest base commit, with admin enforcement. No required independent review is configured because the maintainer has one GitHub account.
+- Negative check: A temporary PR with an intentional failing unit job was reported `BLOCKED` by GitHub. Browser and integration checks passed. The probe PR was closed and the temporary branch deleted.
